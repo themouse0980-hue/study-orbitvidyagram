@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#060c1f">
+<title>STUDY ORBIT 🐼 • Vidyagram Batches</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:system-ui,-apple-system,Arial,sans-serif;
+ background:#050917;
+ color:#f3f7ff;
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:24px;
+ text-align:center;
+ overflow:hidden;
+ background:
+  radial-gradient(circle at 20% 15%,rgba(37,99,235,.26),transparent 40%),
+  radial-gradient(circle at 80% 75%,rgba(124,58,237,.2),transparent 40%),
+  linear-gradient(160deg,#040814,#081229 55%,#050917);
+}
+.net-bg{
+ position:fixed;inset:0;z-index:0;pointer-events:none;
+ background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,rgba(147,197,253,.55),transparent),
+  radial-gradient(1.5px 1.5px at 28% 72%,rgba(147,197,253,.4),transparent),
+  radial-gradient(2px 2px at 52% 24%,rgba(255,255,255,.5),transparent),
+  radial-gradient(1.5px 1.5px at 74% 64%,rgba(147,197,253,.45),transparent),
+  radial-gradient(2px 2px at 88% 20%,rgba(196,181,253,.45),transparent),
+  radial-gradient(1.5px 1.5px at 82% 86%,rgba(147,197,253,.35),transparent);
+ opacity:.8;
+}
+.gate-wrap{
+ position:relative;z-index:1;
+ width:min(420px,100%);
+ display:flex;flex-direction:column;align-items:center;
+}
+.loader-box{
+ width:min(350px,100%);
+ padding:28px 20px;
+ border-radius:20px;
+ background:rgba(14,25,49,.92);
+ border:1px solid rgba(148,163,184,.18);
+ display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.spinner{
+ width:32px;height:32px;border-radius:50%;
+ border:3px solid rgba(255,255,255,.16);
+ border-top-color:#ffffff;
+ animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-box p{font-size:13px;color:#cbd5e1}
+
+.gate-content{
+ display:none;flex-direction:column;align-items:center;width:100%;
+}
+.gate-content.show{display:flex}
+
+.orbit-logo-wrap{
+ position:relative;
+ width:136px;height:136px;
+ display:grid;place-items:center;
+ margin-bottom:18px;
+}
+.orbit-ring-gold{
+ position:absolute;inset:0;border-radius:50%;
+ border:2px solid rgba(245,196,92,.8);
+ box-shadow:0 0 24px rgba(245,196,92,.28);
+ animation:spinSlow 12s linear infinite;
+}
+.orbit-ring-blue{
+ position:absolute;inset:8px;border-radius:50%;
+ border:2px solid rgba(56,189,248,.68);
+ animation:spinRev 9s linear infinite;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spinRev{to{transform:rotate(-360deg)}}
+.orbit-center{
+ width:102px;height:102px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#23488a,#0b152c 75%);
+ display:grid;place-items:center;
+ font-size:50px;
+ box-shadow:0 0 32px rgba(37,99,235,.45);
+}
+
+.gate-title{
+ font-size:clamp(28px,6.5vw,36px);
+ font-weight:900;
+ letter-spacing:2.4px;
+ color:#f5c45c;
+ text-transform:uppercase;
+}
+.gate-tagline{
+ margin-top:8px;
+ font-size:13px;
+ color:#cbd5e1;
+ letter-spacing:.5px;
+ opacity:0;
+ transform:translateY(6px);
+ transition:opacity .35s ease,transform .35s ease;
+}
+.gate-tagline.show{opacity:1;transform:translateY(0)}
+
+.tap-btn{
+ margin-top:26px;
+ padding:14px 30px;
+ border:0;border-radius:12px;
+ background:linear-gradient(135deg,#2563eb,#3b82f6);
+ color:#fff;font-size:14px;font-weight:800;letter-spacing:1.2px;
+ box-shadow:0 10px 26px rgba(37,99,235,.4);
+ cursor:pointer;
+ transition:transform .2s ease;
+}
+.tap-btn:hover{transform:translateY(-2px)}
+.tap-btn.hidden{display:none}
+
+.preparing-wrap{
+ display:none;flex-direction:column;align-items:center;
+ width:min(320px,100%);margin-top:18px;gap:10px;
+}
+.preparing-wrap.show{display:flex}
+.batch-pill{
+ padding:6px 14px;border-radius:8px;
+ background:rgba(245,196,92,.12);
+ border:1px solid rgba(245,196,92,.45);
+ color:#f5c45c;font-size:11px;font-weight:800;letter-spacing:1.2px;
+}
+.prog-track{
+ width:100%;height:5px;border-radius:999px;
+ background:rgba(255,255,255,.12);overflow:hidden;
+}
+.prog-bar{
+ width:0;height:100%;
+ background:linear-gradient(90deg,#f5c45c,#38bdf8);
+ transition:width .4s ease;
+}
+.prep-status{font-size:12px;color:#cbd5e1}
+.prep-note{font-size:11px;color:#94a3b8;margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="net-bg"></div>
+
+<div class="gate-wrap">
+ <div class="loader-box" id="loaderBox">
+  <div class="spinner"></div>
+  <p>STUDY ORBIT khul raha hai...</p>
+ </div>
+
+ <div class="gate-content" id="gateContent">
+  <div class="orbit-logo-wrap">
+   <div class="orbit-ring-gold"></div>
+   <div class="orbit-ring-blue"></div>
+   <div class="orbit-center">🐼</div>
+  </div>
+  <div class="gate-title">STUDY ORBIT</div>
+  <div class="gate-tagline" id="gateTagline">Dream • Plan • Focus • Achieve</div>
+
+  <button class="tap-btn" id="tapStartBtn" onclick="openDirectPortal()">▶ TAP TO START</button>
+
+  <div class="preparing-wrap" id="preparingWrap">
+   <div class="batch-pill">✦ VIDYAGRAM BATCHES ✦</div>
+   <div class="prog-track"><div class="prog-bar" id="progBar"></div></div>
+   <div class="prep-status" id="prepStatus">Bas ek second...</div>
+   <div class="prep-note">Free notes, PDFs &amp; quizzes — WhatsApp channel par</div>
+  </div>
+ </div>
+</div>
+
+<script>
+const TARGET_URL = "https://doravidyagram.edgeone.dev/";
+
+function openDirectPortal() {
+ document.getElementById("tapStartBtn").classList.add("hidden");
+ document.getElementById("gateTagline").classList.add("show");
+ document.getElementById("preparingWrap").classList.add("show");
+
+ const bar = document.getElementById("progBar");
+ const status = document.getElementById("prepStatus");
+
+ setTimeout(() => {
+  bar.style.width = "48%";
+ }, 80);
+
+ setTimeout(() => {
+  status.textContent = "Workspace taiyaar ho raha hai...";
+  bar.style.width = "100%";
+ }, 550);
+
+ setTimeout(() => {
+  window.location.replace(TARGET_URL);
+ }, 1050);
+}
+
+window.addEventListener("load", () => {
+ setTimeout(() => {
+  document.getElementById("loaderBox").style.display = "none";
+  document.getElementById("gateContent").classList.add("show");
+ }, 600);
+});
+</script>
+</body>
+</html>
